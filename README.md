@@ -1,16 +1,68 @@
-# React + Vite
+# Byte Count App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, dark-mode enabled web application designed to count bytes of text input with precision. It features real-time byte counting, language-specific breakdowns, and AI-powered text optimization.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Real-time Byte Counting**: Instantly calculates the total byte size of your text using UTF-8 encoding.
+- **Detailed Breakdown**: View separate byte counts for:
+  - Korean (Hangul)
+  - English
+  - Symbols
+  - Whitespace
+- **Target Limit & Visual Feedback**: 
+  - Set a custom byte limit.
+  - Visualize usage with a progress bar.
+  - Text exceeding the limit is automatically highlighted in red.
+- **AI Integration**: 
+  - Uses Google Gemini API (supporting `gemini-2.5-flash`) to intelligently shorten or rewrite text to fit within your specified limit.
+- **Modern UI/UX**:
+  - Clean, responsive design.
+  - Built-in Dark Mode and Light Mode toggle.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend**: React, Vite
+- **Styling**: Vanilla CSS (with CSS Variables for theming)
+- **AI**: Google Gemini API
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+
+- Node.js installed on your machine.
+- A Google Gemini API Key (optional, for AI features).
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/torch95/byte-count.git
+   cd byte-count
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Open your browser and navigate to `http://localhost:5173`.
+
+## Usage
+
+1. **Type or Paste Text**: Use the main editor area to input your content.
+2. **Set a Limit**: Enter a number in the "Target Byte Limit" input field to set a goal.
+3. **Monitor Stats**: Watch the byte counters update in real-time.
+4. **Use AI Recommendations**:
+   - Click the "✨ Fit with AI" button.
+   - Enter your Gemini API Key when prompted.
+   - The app will suggest a shortened version of your text that fits within the limit.
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
